@@ -1,0 +1,260 @@
+{
+  "info": {
+    "_postman_id": "cf-api-collection-v1",
+    "name": "Cliente Feliz API",
+    "description": "Colección de endpoints para el Sistema de Gestión de Selección de Personal - Empresa Cliente Feliz. IF201IINF - Desarrollo Backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000/api/v1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Ofertas Laborales",
+      "item": [
+        {
+          "name": "CE1 - Crear oferta laboral",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Agente de Servicio al Cliente\",\n  \"descripcion\": \"Atención telefónica entrante y saliente para clientes del sector retail.\",\n  \"requisitos\": \"Enseñanza media completa, manejo básico de PC, buena dicción.\",\n  \"salario_min\": 450000,\n  \"salario_max\": 600000,\n  \"reclutador_id\": 1\n}"
+            },
+            "url": { "raw": "{{base_url}}/ofertas", "host": ["{{base_url}}"], "path": ["ofertas"] }
+          },
+          "response": [
+            {
+              "name": "201 - Oferta creada",
+              "status": "Created",
+              "code": 201,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"mensaje\": \"Oferta laboral creada exitosamente\",\n  \"datos\": {\n    \"id\": 4,\n    \"titulo\": \"Agente de Servicio al Cliente\",\n    \"descripcion\": \"Atención telefónica entrante y saliente para clientes del sector retail.\",\n    \"requisitos\": \"Enseñanza media completa, manejo básico de PC, buena dicción.\",\n    \"salario_min\": 450000,\n    \"salario_max\": 600000,\n    \"activa\": 1,\n    \"reclutador_id\": 1,\n    \"creado_en\": \"2026-05-10T12:00:00.000Z\",\n    \"actualizado_en\": \"2026-05-10T12:00:00.000Z\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 - Datos inválidos",
+              "status": "Bad Request",
+              "code": 400,
+              "body": "{\n  \"success\": false,\n  \"mensaje\": \"Datos de entrada inválidos\",\n  \"errores\": [\n    { \"campo\": \"titulo\", \"mensaje\": \"El título es obligatorio\" }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE2 - Listar ofertas activas",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/ofertas", "host": ["{{base_url}}"], "path": ["ofertas"] }
+          },
+          "response": [
+            {
+              "name": "200 - Lista de ofertas",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"total\": 3,\n  \"datos\": [\n    {\n      \"id\": 1,\n      \"titulo\": \"Ejecutivo de Atención al Cliente\",\n      \"descripcion\": \"Atención telefónica de clientes en turno diurno.\",\n      \"activa\": 1,\n      \"salario_min\": 450000,\n      \"salario_max\": 600000,\n      \"reclutador_nombre\": \"Ana González\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE3 - Obtener oferta por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/ofertas/1", "host": ["{{base_url}}"], "path": ["ofertas", "1"] }
+          },
+          "response": [
+            {
+              "name": "200 - Oferta encontrada",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"datos\": {\n    \"id\": 1,\n    \"titulo\": \"Ejecutivo de Atención al Cliente\",\n    \"descripcion\": \"Atención telefónica de clientes en turno diurno.\",\n    \"activa\": 1,\n    \"reclutador_nombre\": \"Ana González\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 - No encontrada",
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\n  \"success\": false,\n  \"mensaje\": \"Oferta no encontrada\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE4 - Editar oferta laboral",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Ejecutivo Senior de Atención al Cliente\",\n  \"salario_min\": 500000,\n  \"salario_max\": 700000\n}"
+            },
+            "url": { "raw": "{{base_url}}/ofertas/1", "host": ["{{base_url}}"], "path": ["ofertas", "1"] }
+          },
+          "response": [
+            {
+              "name": "200 - Oferta actualizada",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"mensaje\": \"Oferta actualizada exitosamente\",\n  \"datos\": {\n    \"id\": 1,\n    \"titulo\": \"Ejecutivo Senior de Atención al Cliente\",\n    \"salario_min\": 500000,\n    \"salario_max\": 700000,\n    \"activa\": 1\n  }\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE5 - Desactivar oferta (soft delete)",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{base_url}}/ofertas/1/desactivar", "host": ["{{base_url}}"], "path": ["ofertas", "1", "desactivar"] }
+          },
+          "response": [
+            {
+              "name": "200 - Oferta desactivada",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"mensaje\": \"Oferta desactivada exitosamente\"\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "409 - Ya estaba inactiva",
+              "status": "Conflict",
+              "code": 409,
+              "body": "{\n  \"success\": false,\n  \"mensaje\": \"La oferta ya se encuentra inactiva\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE6 - Ver postulantes de una oferta",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/ofertas/2/postulantes", "host": ["{{base_url}}"], "path": ["ofertas", "2", "postulantes"] }
+          },
+          "response": [
+            {
+              "name": "200 - Lista de postulantes",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"total\": 1,\n  \"datos\": [\n    {\n      \"postulacion_id\": 1,\n      \"estado\": \"Revisando\",\n      \"candidato_id\": 3,\n      \"candidato_nombre\": \"Valentina Rojas\",\n      \"candidato_email\": \"valentina.rojas@gmail.com\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Postulaciones",
+      "item": [
+        {
+          "name": "CE7 - Postular a una oferta",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oferta_id\": 2,\n  \"candidato_id\": 3\n}"
+            },
+            "url": { "raw": "{{base_url}}/postulaciones", "host": ["{{base_url}}"], "path": ["postulaciones"] }
+          },
+          "response": [
+            {
+              "name": "201 - Postulación creada",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"success\": true,\n  \"mensaje\": \"Postulación registrada exitosamente\",\n  \"datos\": {\n    \"id\": 1,\n    \"oferta_id\": 2,\n    \"candidato_id\": 3,\n    \"estado\": \"Postulando\",\n    \"creado_en\": \"2026-05-10T12:00:00.000Z\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "409 - Ya postulado",
+              "status": "Conflict",
+              "code": 409,
+              "body": "{\n  \"success\": false,\n  \"mensaje\": \"El candidato ya postuló a esta oferta\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE8 - Ver estado y comentarios de postulación",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/postulaciones/1", "host": ["{{base_url}}"], "path": ["postulaciones", "1"] }
+          },
+          "response": [
+            {
+              "name": "200 - Postulación con historial",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"datos\": {\n    \"id\": 1,\n    \"estado\": \"Revisando\",\n    \"oferta_titulo\": \"Supervisor de Contact Center\",\n    \"candidato_nombre\": \"Valentina Rojas\",\n    \"historial\": [\n      { \"estado_anterior\": null, \"estado_nuevo\": \"Postulando\", \"comentario\": \"Postulación creada\" },\n      { \"estado_anterior\": \"Postulando\", \"estado_nuevo\": \"Revisando\", \"comentario\": \"Perfil interesante\", \"reclutador_nombre\": \"Carlos Pérez\" }\n    ]\n  }\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE9 - Actualizar estado de postulación",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Entrevista Personal\",\n  \"reclutador_id\": 2,\n  \"comentario\": \"Pasó la entrevista psicológica con éxito\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/postulaciones/1/estado", "host": ["{{base_url}}"], "path": ["postulaciones", "1", "estado"] }
+          },
+          "response": [
+            {
+              "name": "200 - Estado actualizado",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"mensaje\": \"Estado actualizado de \\\"Revisando\\\" a \\\"Entrevista Personal\\\"\",\n  \"datos\": { \"id\": 1, \"estado\": \"Entrevista Personal\" }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 - Estado inválido",
+              "status": "Bad Request",
+              "code": 400,
+              "body": "{\n  \"success\": false,\n  \"mensaje\": \"Datos de entrada inválidos\",\n  \"errores\": [{ \"campo\": \"estado\", \"mensaje\": \"Estado inválido. Valores permitidos: Postulando, Revisando, Entrevista Psicológica, Entrevista Personal, Seleccionado, Descartado\" }]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE10 - Agregar comentario a postulación",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comentario\": \"Candidato agendado para entrevista el próximo lunes a las 10:00 hrs.\",\n  \"reclutador_id\": 2\n}"
+            },
+            "url": { "raw": "{{base_url}}/postulaciones/1/comentarios", "host": ["{{base_url}}"], "path": ["postulaciones", "1", "comentarios"] }
+          },
+          "response": [
+            {
+              "name": "201 - Comentario agregado",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"success\": true,\n  \"mensaje\": \"Comentario registrado exitosamente\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "CE11 - Ver postulaciones de un candidato",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/postulaciones/candidato/3", "host": ["{{base_url}}"], "path": ["postulaciones", "candidato", "3"] }
+          },
+          "response": [
+            {
+              "name": "200 - Postulaciones del candidato",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"total\": 1,\n  \"datos\": [\n    {\n      \"id\": 1,\n      \"estado\": \"Entrevista Personal\",\n      \"oferta_id\": 2,\n      \"oferta_titulo\": \"Supervisor de Contact Center\",\n      \"activa\": 1\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
